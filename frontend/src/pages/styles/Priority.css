@@ -1,0 +1,424 @@
+/* =========================================================
+   PRIORITIES PAGE
+========================================================= */
+
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #e83338;
+  --primary-hover: #c92a2f;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.priorities-page {
+  padding: 32px;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.priorities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  gap: 20px;
+}
+
+.priorities-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.priorities-header p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.btn-new-priority {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  cursor: pointer;
+
+  padding: 12px 18px;
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.btn-new-priority:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.priorities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.priority-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+
+  transition: all 0.2s ease;
+}
+
+.priority-card:hover {
+  transform: translateY(-4px);
+}
+
+.priority-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.priority-badge {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+}
+
+.priority-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.btn-icon.edit {
+  background: #fdecec;
+  color: #e83338;
+}
+
+.btn-icon.edit:hover {
+  background: #fbd5d6;
+}
+
+.btn-icon.delete {
+  background: #fef2f2;
+  color: var(--danger);
+}
+
+.btn-icon.delete:hover {
+  background: #fee2e2;
+}
+
+.priority-content {
+  margin-top: 20px;
+}
+
+.priority-content h3 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.priority-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.priority-sla {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.priority-color {
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+  grid-column: 1 / -1;
+
+  background: white;
+  border: 1px dashed var(--border);
+
+  padding: 40px;
+  border-radius: 16px;
+
+  text-align: center;
+  color: var(--muted);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+  padding: 20px;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 520px;
+
+  background: white;
+  border-radius: 18px;
+
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: var(--text);
+}
+
+.modal-header p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.btn-close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  color: var(--muted);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close:hover {
+  color: var(--text);
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.modal-form {
+  padding: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  padding: 12px 14px;
+  font-size: 0.95rem;
+
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(232, 51, 56, 0.15);
+}
+
+/* =========================================================
+   COLOR PICKER
+========================================================= */
+
+.color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.color-picker-wrapper input[type="color"] {
+  width: 60px;
+  height: 42px;
+
+  border: none;
+  cursor: pointer;
+  background: none;
+}
+
+.color-picker-wrapper span {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.modal-actions {
+  margin-top: 24px;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-cancel {
+  border: 1px solid var(--border);
+  background: white;
+
+  padding: 12px 18px;
+  border-radius: 10px;
+
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #f9fafb;
+}
+
+.btn-save {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  cursor: pointer;
+
+  padding: 12px 18px;
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.btn-save:hover {
+  background: var(--primary-hover);
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 768px) {
+  .priorities-page {
+    padding: 20px;
+  }
+
+  .priorities-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-new-priority {
+    justify-content: center;
+  }
+
+  .priority-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .modal-content {
+    max-width: 100%;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .btn-save,
+  .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+}

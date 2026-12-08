@@ -1,0 +1,447 @@
+/* O app é só claro (.content tem fundo #f5f5f5 fixo em App.css e --card é
+   sempre #ffffff), mas o index.css herdou do template do Vite um bloco
+   @media (prefers-color-scheme: dark) que troca --text-h/--bg/--border. Com o
+   Windows no modo escuro isso dava, dentro de um card branco, cabeçalho de
+   tabela claro sobre branco (invisível) e linha par quase preta. Fixa a
+   paleta clara no escopo das telas -- mesma solução do módulo TMS
+   (pages/tms/styles/Tms.css). Modais e drawers moram dentro do container,
+   então herdam daqui. */
+.gestao-container {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #6b6375;
+  --text-h: #08060d;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+}
+
+.gestao-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.gestao-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+}
+.gestao-loading .spin { animation: gestao-spin 1s linear infinite; }
+@keyframes gestao-spin { to { transform: rotate(360deg); } }
+
+.gestao-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.gestao-header--hero { align-items: flex-end; margin-bottom: 20px; }
+.gestao-header--hero h1 { margin-bottom: 0; }
+.gestao-eyebrow { color: var(--accent); font-size: .7rem; font-weight: 800; letter-spacing: .14em; margin-bottom: 6px; }
+.gestao-subtitle { margin-top: 7px; color: var(--text); font-size: .88rem; }
+.gestao-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.gestao-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gestao-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.gestao-empty {
+  color: var(--text);
+  opacity: 0.7;
+  padding: 40px 0;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.gestao-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.gestao-project-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+  background: var(--bg);
+}
+.gestao-project-card:hover { box-shadow: var(--shadow); }
+
+.gestao-project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gestao-project-card-header h3 { margin: 0; font-size: 1.05rem; color: var(--text-h); }
+
+.gestao-project-desc {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin: 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gestao-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.gestao-status-planejado { background: #e5e7eb; color: #374151; }
+.gestao-status-em_andamento { background: var(--accent-bg); color: var(--accent); }
+.gestao-status-pausado { background: #fef3c7; color: #92400e; }
+.gestao-status-concluido { background: #dcfce7; color: #166534; }
+
+.gestao-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 10px;
+}
+.gestao-progress-fill { height: 100%; background: var(--accent); }
+
+.gestao-project-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  opacity: 0.75;
+  margin-top: 8px;
+}
+.gestao-overdue { color: #dc2626; font-weight: 600; }
+
+.gestao-modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+.gestao-modal {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 24px;
+  width: 460px;
+  max-width: 92vw;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.gestao-modal h2 { margin-top: 0; color: var(--text-h); }
+.gestao-modal label { display: block; font-size: 0.82rem; font-weight: 600; margin: 12px 0 4px; }
+.gestao-modal input, .gestao-modal textarea, .gestao-modal select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  box-sizing: border-box;
+}
+.gestao-modal textarea { min-height: 70px; resize: vertical; }
+.gestao-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.gestao-modal-actions button {
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+/* ── Detalhe do projeto ─────────────────────────────────────────────── */
+.gestao-project-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.gestao-project-tabs button {
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.gestao-project-tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Kanban ──────────────────────────────────────────────────────────── */
+.gestao-kanban {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+.gestao-kanban-column {
+  flex: 0 0 280px;
+  background: var(--code-bg);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 200px;
+}
+.gestao-kanban-column-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.7;
+  padding: 4px 6px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.gestao-kanban-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: grab;
+  font-size: 0.85rem;
+}
+.gestao-kanban-card:active { cursor: grabbing; }
+.gestao-kanban-card.dragging { opacity: 0.5; }
+.gestao-kanban-card-title { font-weight: 600; color: var(--text-h); margin-bottom: 6px; }
+.gestao-kanban-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; opacity: 0.75; }
+.gestao-priority-baixa { color: #64748b; }
+.gestao-priority-media { color: #2563eb; }
+.gestao-priority-alta { color: #d97706; }
+.gestao-priority-urgente { color: #dc2626; font-weight: 700; }
+
+.gestao-add-task-inline {
+  width: 100%;
+  padding: 8px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.82rem;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* ── Lista de tarefas ────────────────────────────────────────────────── */
+.gestao-task-list { display: flex; flex-direction: column; gap: 2px; }
+.gestao-task-row {
+  display: grid;
+  grid-template-columns: 1fr 140px 100px 120px 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.gestao-task-row:hover { background: var(--code-bg); }
+.gestao-task-row-title { display: flex; align-items: center; gap: 8px; }
+.gestao-locked-icon { opacity: 0.6; }
+
+/* ── Drawer de detalhe de tarefa ─────────────────────────────────────── */
+.gestao-drawer-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+.gestao-drawer {
+  width: 480px;
+  max-width: 94vw;
+  background: var(--bg);
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.gestao-drawer-close {
+  float: right;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+}
+.gestao-drawer h2 { margin: 0 0 16px; color: var(--text-h); font-size: 1.15rem; }
+.gestao-drawer-field { margin-bottom: 14px; }
+.gestao-drawer-field label { display: block; font-size: 0.78rem; font-weight: 600; opacity: 0.75; margin-bottom: 4px; }
+.gestao-drawer-section { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 16px; }
+.gestao-drawer-section h4 { font-size: 0.85rem; margin: 0 0 10px; color: var(--text-h); }
+.gestao-comment { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.gestao-comment-author { font-weight: 600; font-size: 0.78rem; opacity: 0.8; }
+.gestao-comment-form { display: flex; gap: 8px; margin-top: 10px; }
+.gestao-comment-form input { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text-h); }
+.gestao-attachment-item, .gestao-dependency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.82rem;
+}
+
+/* ── Gantt ───────────────────────────────────────────────────────────── */
+.gestao-gantt-wrap { overflow-x: auto; }
+.gestao-gantt-row { display: flex; align-items: center; height: 32px; border-bottom: 1px solid var(--border); }
+.gestao-gantt-label { flex: 0 0 260px; font-size: 0.8rem; padding-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gestao-gantt-timeline { position: relative; height: 22px; }
+.gestao-gantt-bar { position: absolute; height: 18px; border-radius: 4px; top: 2px; background: var(--accent); }
+.gestao-gantt-bar.critical { background: #dc2626; }
+
+/* ── Fase 2: equipes, núcleo/organograma, aprovações, metas, scorecard, auditoria ── */
+.gestao-btn-secondary {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg); color: var(--text-h); font-size: 0.82rem; cursor: pointer;
+}
+.gestao-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border: none; border-radius: 6px;
+  background: transparent; color: var(--text-h); opacity: 0.6; cursor: pointer;
+}
+.gestao-icon-btn:hover { opacity: 1; background: var(--code-bg); }
+.gestao-hint { font-size: 0.82rem; opacity: 0.7; margin: -8px 0 16px; }
+.gestao-section-title { font-size: 0.95rem; color: var(--text-h); margin: 24px 0 10px; }
+
+.gestao-team-list { display: flex; flex-direction: column; gap: 14px; }
+.gestao-team-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.gestao-team-card-header { display: flex; justify-content: space-between; align-items: center; }
+.gestao-team-card-header h3 { margin: 0; color: var(--text-h); }
+.gestao-inline-form { display: flex; gap: 8px; margin: 10px 0; }
+.gestao-inline-form select { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text-h); }
+.gestao-member-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.gestao-member-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.gestao-member-list li span:first-child { flex: 1; }
+
+.gestao-org-tree { margin-top: 10px; }
+.gestao-org-node { margin-bottom: 8px; }
+.gestao-org-card {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card-bg); font-size: 0.85rem;
+}
+.gestao-org-cargo { opacity: 0.7; font-size: 0.8rem; }
+.gestao-org-contact { opacity: 0.6; font-size: 0.75rem; margin-left: auto; }
+.gestao-badge-nucleo { background: #ede9fe; color: #6d28d9; }
+
+.gestao-org-card-editable { cursor: grab; touch-action: none; }
+.gestao-org-card-editable:active { cursor: grabbing; }
+.gestao-org-drag-handle { opacity: 0.4; flex-shrink: 0; }
+.gestao-org-card-dragging { opacity: 0.45; }
+.gestao-org-card-saving { opacity: 0.6; cursor: wait; }
+.gestao-org-card-dropok { border-color: #16a34a; background: #f0fdf4; }
+.gestao-org-card-dropbad { border-color: #dc2626; background: #fef2f2; cursor: not-allowed; }
+.gestao-org-card-overlay { cursor: grabbing; box-shadow: 0 8px 24px rgba(0,0,0,0.18); background: var(--card-bg); }
+.gestao-org-saving-label { font-size: 0.75rem; opacity: 0.6; font-style: italic; }
+.gestao-org-root-dropzone {
+  margin-bottom: 12px; padding: 10px 14px; border: 2px dashed var(--border); border-radius: 10px;
+  font-size: 0.8rem; opacity: 0.7; text-align: center;
+}
+
+.gestao-approval-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.gestao-approval-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--card-bg);
+}
+.gestao-status-pendente { background: #fef3c7; color: #92400e; }
+.gestao-status-aprovado { background: #dcfce7; color: #166534; }
+.gestao-status-rejeitado { background: #fee2e2; color: #991b1b; }
+
+.gestao-inline-number { width: 70px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text-h); margin-right: 4px; }
+
+.gestao-table-wrap { overflow-x: auto; }
+.gestao-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.gestao-table th { text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--border); color: var(--text-h); opacity: 0.75; font-weight: 600; }
+.gestao-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+
+.gestao-extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.gestao-extras-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+.gestao-extras-section h4 { margin: 0 0 10px; font-size: 0.85rem; color: var(--text-h); }
+
+/* (chat/presença/chamadas removidos em 09/09/2026 junto com o módulo — ver
+   migration 0011_remove_chat_module) */
+/* Justificativa é o campo mais usado do acompanhamento — bem mais alto que
+   as outras textareas do modal (pedido da Renata, 25/08). */
+
+/* O quadro ocupa toda a largura disponível. Os títulos mantêm o nome
+   completo em uma linha; em telas menores a rolagem fica dentro da tabela. */
+/* Posições contadas com a coluna "N° Requisição" (5ª): Ordem de Compra = 7,
+   Descrição do Status = 13, Data Limite = 10, Prazo = 11. Ao inserir/remover
+   coluna, estes números precisam andar junto. */
+/* Zebra: cinza de verdade. Era var(--bg), que no modo claro é branco (a
+   listra nunca apareceu) e no escuro ficava quase preta atrás de texto
+   escuro. Tom fixo e bem leve funciona nos dois casos. */
+/* Justificativa é o campo de texto livre mais importante da tela — largura
+   maior que as outras colunas de texto, a pedido da Renata (25/08). */
+
+/* ── Projetos por setor (02/09/2026) ── */
+.gestao-project-setor { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text); opacity: 0.85; margin: 2px 0 8px; }
+.gestao-select-inline { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text-h); font-size: 0.82rem; }
+.gestao-hint { font-size: 0.8rem; opacity: 0.75; margin: 4px 0 10px; display: block; }
+
+/* ── Kanban geral (02/09/2026) ── */
+.gestao-kanban-card-project { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.6; margin-bottom: 3px; }
+.gestao-kanban-count { margin-left: 8px; font-size: 0.72rem; background: var(--code-bg); border-radius: 10px; padding: 1px 8px; opacity: 0.8; }
+
+/* ── Projetos: layout da lista/cabeçalho, arquivar/excluir (03/09/2026) ── */
+.gestao-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -6px 0 16px; }
+.gestao-search { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 260px; min-width: 200px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.gestao-search input { flex: 1; border: none; background: transparent; color: var(--text-h); outline: none; font-size: 0.85rem; }
+.gestao-check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer; }
+.gestao-toolbar-count { font-size: 0.78rem; opacity: 0.7; margin-left: auto; }
+.gestao-project-card { position: relative; display: flex; flex-direction: column; }
+.gestao-project-card.archived { opacity: 0.7; background: var(--code-bg); }
+.gestao-project-card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.gestao-status-arquivado { background: #e5e7eb; color: #6b7280; }
+.gestao-card-menu { position: relative; }
+.gestao-card-menu-list { position: absolute; right: 0; top: 30px; z-index: 20; min-width: 160px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 4px; display: flex; flex-direction: column; }
+.gestao-card-menu-list button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 8px 10px; border: none; background: none; border-radius: 6px; color: var(--text-h); font-size: 0.82rem; cursor: pointer; }
+.gestao-card-menu-list button:hover { background: var(--code-bg); }
+.gestao-card-menu-list button.danger, .gestao-btn-secondary.danger { color: #dc2626; }
+.gestao-btn-secondary.danger:hover { background: #fee2e2; border-color: #fecaca; }
+.gestao-project-footer { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.75rem; opacity: 0.75; margin-top: auto; padding-top: 10px; }
+.gestao-project-footer span { display: inline-flex; align-items: center; gap: 4px; }
+.gestao-project-header { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+.gestao-project-title { min-width: 0; }
+.gestao-project-subtitle { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.gestao-project-subtitle .gestao-project-setor { margin: 0; }
+.gestao-project-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.gestao-status-select { font-weight: 600; border-radius: 999px; padding: 3px 26px 3px 10px; }
+.gestao-archived-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 12px; border-radius: 8px; background: #fef3c7; color: #92400e; font-size: 0.85rem; }
+@media (max-width: 768px) {
+  .gestao-header--hero { align-items: flex-start; gap: 16px; flex-direction: column; }
+}

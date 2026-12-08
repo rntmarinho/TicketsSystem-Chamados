@@ -1,0 +1,37 @@
+# Segredos e configuração local — nunca versionar
+.env
+backend/.env
+frontend/.env
+*.env.local
+secrets/
+
+# Python
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+frontend/dist/
+backend/public/finance_anexos/*
+!backend/public/finance_anexos/.gitkeep
+
+# Uploads de usuário (não são código-fonte)
+backend/public/anexos/*
+!backend/public/anexos/.gitkeep
+backend/public/gestao_anexos/*
+!backend/public/gestao_anexos/.gitkeep
+backend/public/rh_anexos/*
+!backend/public/rh_anexos/.gitkeep
+backend/public/patrimonio_anexos/*
+!backend/public/patrimonio_anexos/.gitkeep
+backend/public/tms_anexos/*
+!backend/public/tms_anexos/.gitkeep
+
+# Compose local de teste (portas/nomes isolados da instância em produção)
+docker-compose.test.yml
+
+# Metadados do Google Drive/Windows (o clone local fica numa pasta sincronizada)
+desktop.ini
+Thumbs.db

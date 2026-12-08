@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+*.pyo
+.env
+.git
+.gitignore
+*.md
+.venv
+.pytest_cache
+# Uploads são dados persistentes, não conteúdo de uma imagem de código.
+public/**
